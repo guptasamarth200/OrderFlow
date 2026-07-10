@@ -1,0 +1,23 @@
+{
+  "info": {
+    "name": "Real-Time Trading Engine",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "gateway", "value": "http://localhost:8080"},
+    {"key": "userId", "value": "00000000-0000-0000-0000-000000000001"},
+    {"key": "jwt", "value": "replace-with-access-token"}
+  ],
+  "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{jwt}}", "type": "string"}]},
+  "item": [
+    {"name": "Register", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{gateway}}/auth/register", "body": {"mode": "raw", "raw": "{\"email\":\"ada@example.com\",\"password\":\"correct-horse-battery\"}"}}},
+    {"name": "Login", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{gateway}}/auth/login", "body": {"mode": "raw", "raw": "{\"email\":\"ada@example.com\",\"password\":\"correct-horse-battery\"}"}}},
+    {"name": "Deposit USD", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{gateway}}/wallet/deposit", "body": {"mode": "raw", "raw": "{\"userId\":\"{{userId}}\",\"asset\":\"USD\",\"amount\":100000}"}}},
+    {"name": "Deposit BTC", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{gateway}}/wallet/deposit", "body": {"mode": "raw", "raw": "{\"userId\":\"{{userId}}\",\"asset\":\"BTC\",\"amount\":5}"}}},
+    {"name": "Place Limit Buy", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{gateway}}/orders", "body": {"mode": "raw", "raw": "{\"userId\":\"{{userId}}\",\"symbol\":\"BTC-USD\",\"side\":\"BUY\",\"type\":\"LIMIT\",\"quantity\":1,\"price\":65000,\"idempotencyKey\":\"buy-001\"}"}}},
+    {"name": "Open Orders", "request": {"method": "GET", "url": "{{gateway}}/orders/open?userId={{userId}}"}},
+    {"name": "Recent Trades", "request": {"method": "GET", "url": "{{gateway}}/trades/BTC-USD"}},
+    {"name": "Order Book", "request": {"method": "GET", "url": "{{gateway}}/market-data/order-book/BTC-USD"}},
+    {"name": "Ticker", "request": {"method": "GET", "url": "{{gateway}}/market-data/ticker/BTC-USD"}}
+  ]
+}

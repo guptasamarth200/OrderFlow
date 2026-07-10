@@ -1,0 +1,28 @@
+package com.example.trading.auth.controller;
+
+import com.example.trading.auth.dto.AuthResponse;
+import com.example.trading.auth.dto.LoginRequest;
+import com.example.trading.auth.dto.RegisterRequest;
+import com.example.trading.auth.service.AuthService;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/auth")
+public class AuthController {
+    private final AuthService authService;
+
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
+
+    @PostMapping("/register")
+    public AuthResponse register(@Valid @RequestBody RegisterRequest request) {
+        return authService.register(request);
+    }
+
+    @PostMapping("/login")
+    public AuthResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
+    }
+}

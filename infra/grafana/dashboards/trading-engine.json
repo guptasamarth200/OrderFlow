@@ -1,0 +1,1 @@
+{"title":"Trading Engine Overview","schemaVersion":39,"version":1,"panels":[{"type":"timeseries","title":"HTTP Requests","targets":[{"expr":"sum(rate(http_server_requests_seconds_count[1m])) by (application)"}],"gridPos":{"x":0,"y":0,"w":12,"h":8}}]}

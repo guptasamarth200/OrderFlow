@@ -1,0 +1,47 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cloud:
+    gateway:
+      default-filters:
+        - name: RequestRateLimiter
+          args:
+            redis-rate-limiter.replenishRate: 100
+            redis-rate-limiter.burstCapacity: 200
+            key-resolver: "#{@principalNameKeyResolver}"
+      routes:
+        - id: auth
+          uri: lb://auth-service
+          predicates: [Path=/auth/**]
+        - id: wallet
+          uri: lb://wallet-service
+          predicates: [Path=/wallet/**]
+        - id: orders
+          uri: lb://order-service
+          predicates: [Path=/orders/**]
+        - id: trades
+          uri: lb://trade-service
+          predicates: [Path=/trades/**]
+        - id: market-data
+          uri: lb://market-data-service
+          predicates: [Path=/market-data/**]
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: trading-services
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - api-gateway:8080
+          - auth-service:8081
+          - wallet-service:8082
+          - order-service:8083
+          - matching-engine-service:8084
+          - trade-service:8085
+          - market-data-service:8086
+          - notification-service:8087

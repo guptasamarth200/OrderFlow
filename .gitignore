@@ -1,0 +1,12 @@
+# Maven
+target/
+*.jar
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# Env
+.env
