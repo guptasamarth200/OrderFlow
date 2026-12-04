@@ -10,3 +10,14 @@ target/
 
 # Env
 .env
+.env.*
+
+# IDE output (VS Code Java / Eclipse JDT, IntelliJ)
+bin/
+.project
+.classpath
+.settings/
+.factorypath
+.vscode/
+.idea/
+*.iml

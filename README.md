@@ -1,3 +1,35 @@
+# OrderFlow: Real-Time Trading Engine (study copy)
+
+## About this repository
+
+This is a study copy of [AdityaGupta2804/OrderFlow](https://github.com/AdityaGupta2804/OrderFlow). The application code is the original author's (see [ATTRIBUTION.md](ATTRIBUTION.md)). This copy adds an end-to-end audit of the codebase and interview-preparation notes, in [`docs/`](docs/README.md).
+
+**What the system is:** a Java 21 / Spring Boot 3 / Kafka / MySQL microservices backend for an exchange. Users deposit funds and place limit and market orders. An in-memory matching engine pairs them by price-time priority, using a `TreeMap` of FIFO queues per symbol. Kafka events then settle wallets, store trades and update market data.
+
+**What's in `docs/`:**
+
+| Document | Contents |
+|---|---|
+| [Project overview](docs/PROJECT_OVERVIEW.md) | Features, modules, technology, status of each feature |
+| [Architecture](docs/ARCHITECTURE.md) · [Execution flow](docs/EXECUTION_FLOW.md) | Layers, transactions, concurrency; every API traced to the database and back |
+| [Database design](docs/DATABASE_DESIGN.md) | Indexes, isolation, locking, deadlocks, 7 failure scenarios, fix designs, SQL practice |
+| [Design patterns](docs/DESIGN_PATTERNS.md) · [LLD](docs/LLD_PREPARATION.md) | 13 patterns; 7 LLD problems with [runnable, self-checking Java](docs/lld/) |
+| [DSA mapping](docs/DSA_MAPPING.md) | The data structures actually used, plus [23 practice problems](docs/dsa/DsaPractice.java) |
+| [System design](docs/SYSTEM_DESIGN.md) | Scaling roadmap, Kafka, sharding, observability, idempotency |
+| [Improvements](docs/PROJECT_IMPROVEMENTS.md) · [Interview kit](docs/INTERVIEW_QUESTIONS.md) | 16 findings with fixes; pitches and 113 interview questions |
+
+**Main audit findings** (from reading the code; details and fixes in [PROJECT_IMPROVEMENTS.md](docs/PROJECT_IMPROVEMENTS.md)):
+- Two identical order requests arriving at the same moment can both reach the matching engine. Hibernate postpones the INSERTs until commit, so both requests reserve funds and publish to Kafka before the unique key rejects one of them.
+- Writes to the database and to Kafka aren't atomic, which is the dual-write problem. The proposed fix is a transactional outbox.
+- Settlement and reservation release travel on different Kafka topics, so they can be processed in the wrong order.
+- The API takes `userId` from the request instead of the JWT, so users can reach other users' data (IDOR).
+
+**Run the practice code** (Java 17+): `java docs/dsa/DsaPractice.java`, `java docs/lld/OrderMatchingLld.java`
+
+---
+
+*The original README follows, unchanged.*
+
 # Real-Time Trading Engine
 
 Production-style backend for a crypto/stock exchange: order placement, wallet reservation, in-memory price-time matching, trade persistence, market data, notifications, observability, and Spring Cloud infrastructure.
